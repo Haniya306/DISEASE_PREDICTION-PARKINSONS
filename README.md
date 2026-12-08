@@ -72,7 +72,7 @@
 ## ▶️ How to Run
 
 - Clone the repository
-git clone ttps://github.com/harshinisrinivasan15/Parkinsons_Disease-Prediction.git
+git clone https://github.com/harshinisrinivasan15/Parkinsons_Disease-Prediction.git
 
 - Install dependencies
   pip install -r requirements.txt
