@@ -1,97 +1,88 @@
-# 🧠 Parkinson’s Disease Prediction Using Machine Learning & Deep Learning
+# 🧠 Parkinson's Disease Detection Using Machine Learning & Deep Learning
+
+Team mini project (ECE 300, SASTRA Deemed University, 2025). This project detects Parkinson's Disease (PD) using two approaches: classical ML on tabular data, and a CNN on MRI images.
+
+> ⚠️ For research and education only. Not for medical diagnosis.
+
 ## 📌 Overview
 
-- This project focuses on early detection of Parkinson’s Disease using Machine Learning and Deep Learning techniques. The system analyzes biomedical data and predicts whether a patient is likely to have Parkinson’s Disease.
+| Part | Data | Models | Notebook |
+|---|---|---|---|
+| 1. Tabular ML | CSV with a `Diagnosis` column | Logistic Regression, SVM, Random Forest, Gradient Boosting | `Parkinsons_tabular_ml.ipynb` |
+| 2. MRI image classification | MRI images (`PD_new`, `HC_new`) | CNN (TensorFlow/Keras) | `Parkinsons_disease.ipynb` |
 
-- Early detection can help in timely medical intervention and improved treatment outcomes.
+## 📈 Results
 
-## 🚀 Project Highlights
+**Part 1: Tabular ML** (80/20 split, 421 test samples)
 
-- Developed predictive models using traditional ML algorithms and CNN-based deep learning
+| Model | Accuracy | Precision | Recall |
+|---|---|---|---|
+| Logistic Regression | 77.67% | 81.49% | 84.50% |
+| SVM | 78.38% | 81.69% | 85.61% |
+| Random Forest | 91.45% | 94.34% | 92.25% |
+| Gradient Boosting | 90.74% | 94.27% | 91.14% |
 
-- Achieved 90% classification accuracy
+**Part 2: MRI CNN** (241 images, 192 train / 49 test, 20 epochs)
 
-- Performed data preprocessing and feature extraction
-
-- Applied hyperparameter tuning and cross-validation
-
-- Evaluated models using precision, recall, and F1-score
+- Test accuracy: 100% on the held-out split.
+- Note: the split is random by image, so slices from the same patient can appear in both train and test. This likely makes the score optimistic. A patient-wise split is planned (see Future Improvements).
 
 ## 🛠️ Tech Stack
 
-- Programming Language: Python
+- Python
+- Scikit-learn (Part 1)
+- TensorFlow / Keras (Part 2)
+- Pandas, NumPy
+- OpenCV
+- Matplotlib
+- Git
 
-- Machine Learning: Scikit-learn
+## 📊 Workflow
 
-- Deep Learning: TensorFlow / PyTorch
+**Part 1:** load CSV, drop ID columns, encode categorical columns, scale features (StandardScaler), 80/20 split, train 4 models, evaluate with accuracy, precision, recall and classification report.
 
-- Data Processing: Pandas, NumPy
+**Part 2:** load .jpg/.png MRI slices, convert to grayscale, resize to 128x128, normalize to 0-1, 80/20 split, train a CNN (3 Conv2D + MaxPooling layers, Dense, Dropout, sigmoid output), evaluate and plot accuracy.
 
-- Visualization: Matplotlib
+## 📂 Dataset
 
-- Computer Vision: OpenCV
+Data is not included in this repo.
 
-- Version Control: Git
+- Tabular CSV: [paste dataset link here]
+- MRI images: [paste dataset link here] (PPMI-based scans, access terms apply)
 
-## 📊 Model Workflow
+Arrange files like this:
 
-- Data Collection
-
-- Data Preprocessing
-
-- Handling missing values
-
-- Feature scaling
-
-- Feature Extraction
-
-- Model Training
-
-- Logistic Regression / SVM / Random Forest
-
-- Convolutional Neural Network (CNN)
-
-- Hyperparameter Tuning
-
-- Cross-Validation
-
-- Model Evaluation
-
-## 📈 Evaluation Metrics
-
-- Accuracy: 90%
-
-- Precision
-
-- Recall
-
-- F1-Score
-
-- Confusion Matrix
+```
+data/
+├── parkinsons_disease_data.csv
+└── Disease_Prediction/
+    ├── PD_new/   (Parkinson's images)
+    └── HC_new/   (Healthy control images)
+```
 
 ## ▶️ How to Run
 
-- Clone the repository
-git clone https://github.com/harshinisrinivasan15/Parkinsons_Disease-Prediction.git
+```bash
+git clone https://github.com/Haniya306/DISEASE_PREDICTION-PARKINSONS.git
+cd DISEASE_PREDICTION-PARKINSONS
+pip install -r requirements.txt
+```
 
-- Install dependencies
-  pip install -r requirements.txt
-
-- Run the notebookOpen parkinsons_disease_prediction.ipynb in Jupyter Notebook.
+Then open `Parkinsons_tabular_ml.ipynb` or `Parkinsons_disease.ipynb` in VS Code or Jupyter Notebook and run all cells.
 
 ## 🎯 Future Improvements
 
-- Deploy as a web application using Flask/Django
+- Patient-wise train/test split for the MRI model, plus a confusion matrix and F1-score
+- Cross-validation and hyperparameter tuning
+- Deploy as a web app (Flask/Django)
+- Explainable AI (e.g., Grad-CAM for the CNN)
 
-- Add real-time prediction interface
+## 👩‍💻 Authors
 
-- Improve accuracy using ensemble methods
+- Haniya Begum J (this repository)
+- Dharshini T G
+- Harshini S
 
-- Integrate explainable AI techniques
+## 📞 Contact
 
-## 👨‍💻 Author
-
-Harshini Srinivasan
-
-## Contact 📞
-If you have any doubt or want to contribute feel free to email me or hit me up on [LinkedIn](https://www.linkedin.com/in/harshini-srinivasan-7a1981372/)
+Haniya Begum J: [haniyajawahar125@gmail.com] | [LinkedIn](inkedin.com/in/haniya-j-08b0ab319)
